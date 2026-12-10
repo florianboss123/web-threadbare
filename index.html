@@ -17,9 +17,15 @@ h1{font-size:26px;line-height:1.2;margin:0 0 8px}
 .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
 .q{padding:22px 0;border-bottom:1px solid var(--bd)}
 .q h2{font-size:18px;margin:0 0 4px}
+.sec{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ac);margin:0 0 12px}
+.q p{margin:0 0 10px}
+summary{cursor:pointer;font-weight:700;padding:4px 0}
+summary::marker{color:var(--ac)}
+details[open]>summary{margin-bottom:10px}
 .hint{color:var(--mu);font-size:14px;margin:0 0 10px}
 .q.err h2{color:#b3261e}
 .q.err .hint:after{content:" · Falta responder";color:#b3261e}
+.errmsg{color:#b3261e;margin:8px 0 0}
 label.o{display:flex;gap:10px;align-items:center;padding:11px 14px;margin-top:8px;border:1px solid var(--bd);border-radius:10px;cursor:pointer}
 label.o:has(input:checked){border-color:var(--ac);background:#eef7f4}
 label.o input{accent-color:var(--ac);width:18px;height:18px;margin:0}
@@ -28,8 +34,9 @@ label.o input{accent-color:var(--ac);width:18px;height:18px;margin:0}
 .scale label:has(input:checked){background:var(--ac);color:#fff;border-color:var(--ac)}
 .scale input{position:absolute;opacity:0;pointer-events:none}
 .ends{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;margin-top:6px}
-textarea{width:100%;min-height:96px;padding:12px;border:1px solid var(--bd);border-radius:10px;font:inherit;resize:vertical;background:#fff;color:var(--tx)}
-#nombre{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:#fff;color:var(--tx)}
+textarea,.otro{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:#fff;color:var(--tx)}
+textarea{min-height:96px;resize:vertical}
+.otro{margin-top:8px}
 button{margin-top:26px;width:100%;padding:14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:600 16px inherit;font-family:inherit;cursor:pointer}
 button:disabled{opacity:.6}
 .end{text-align:center;padding:60px 0}
@@ -41,38 +48,54 @@ button:disabled{opacity:.6}
 <body>
 <main>
 <h1>Encuesta sobre compra de segunda mano</h1>
-<p class="sub">Son 12 preguntas rápidas. ¡Gracias por ayudarnos!</p>
-<div class="bar" hidden><div><i id="pb"></i></div></div>
-<section class="q" id="nm"><h2>Antes de empezar</h2><p class="hint">Escribe tu nombre y acepta las condiciones.</p><input id="nombre" type="text" maxlength="60" autocomplete="given-name" placeholder="Tu nombre">
-<div style="margin-top:14px;padding:14px;background:#f7f8fa;border:1px solid var(--bd);border-radius:10px;font-size:14px;color:var(--mu)"><b style="color:var(--tx)">Condiciones</b><br>Tus respuestas se usan solo para recopilar datos de este proyecto y no se venden ni se ceden a nadie. Tu nombre se guardará junto a tus respuestas.</div>
-<label class="o"><input type="checkbox" id="acepto"><span>Acepto las condiciones</span></label><p id="nmerr" style="color:#b3261e;margin:8px 0 0" hidden>Escribe tu nombre para continuar.</p></section>
+<div id="intro">
+<section class="q">
+<h3 class="sec">Introducción</h3>
+<details>
+<summary>Proyecto académico – Módulo de IPE II (Mecanizado) | EGIBIDE (Vitoria-Gasteiz)</summary>
+<p>Esta encuesta forma parte de un proyecto de emprendimiento desarrollado por alumnado del Ciclo Formativo de Mecanizado en <b>EGIBIDE (Vitoria-Gasteiz)</b> dentro del módulo de <i>Itinerario Personal para la Empleabilidad II (IPE II)</i>.</p>
+<p>Nuestro proyecto es <b>Threadbare</b>, una web que busca por ti artículos de segunda mano en Wallapop, Vinted, Milanuncios y otras plataformas, y te muestra todas las ofertas en un solo sitio, con filtro por distancia y mapa interactivo.</p>
+<p><b>Información sobre privacidad de datos:</b> De conformidad con el Reglamento (UE) 2016/679 General de Protección de Datos (<b>RGPD</b>) y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (<b>LOPDGDD</b>), te informamos de que esta encuesta es <b>totalmente anónima</b>. No se recaban datos de carácter personal que permitan identificarte (nombre, correo electrónico, IP ni datos de la empresa). La información recogida será tratada de forma agregada y exclusivamente con fines académicos en el marco del proyecto del módulo <b>IPE II en EGIBIDE (Vitoria-Gasteiz)</b>, sin ser cedida a terceros ni utilizada con fines comerciales.</p>
+<p>¡Muchas gracias por tu colaboración!</p>
+</details>
+</section>
+<section class="q" id="cons">
+<h3 class="sec">Consentimiento informado</h3>
+<p>He leído la información anterior, comprendo que mi participación es voluntaria y anónima, y acepto que mis respuestas se utilicen exclusivamente con fines académicos para el proyecto del módulo IPE II (EGIBIDE - Vitoria-Gasteiz).</p>
+<label class="o"><input type="radio" name="cons" value="Sí"><span>Sí, acepto participar en el estudio.</span></label>
+<label class="o"><input type="radio" name="cons" value="No"><span>No, no deseo participar.</span></label>
+<p class="errmsg" id="conserr" hidden>Elige una opción para continuar.</p>
+</section>
 <button id="go">Continuar</button>
+</div>
+<div class="bar" hidden><div><i id="pb"></i></div></div>
 <form id="f" onsubmit="return false" hidden></form>
 <button id="send" hidden>Enviar respuestas</button>
 <div class="end" id="end" hidden></div>
-<p style="color:#9aa0a6;font-size:12px;text-align:center;margin-top:30px">v4</p>
+<p style="color:#9aa0a6;font-size:12px;text-align:center;margin-top:30px">v7</p>
 </main>
 <script>
 const Q=[
-{id:"q1",t:"¿Has comprado algo de segunda mano por internet en el último año?",type:"one",o:["Sí","No"]},
-{id:"q2",t:"¿Qué edad tienes?",type:"one",o:["Menos de 18","18-24","25-30","31-35","Más de 35"]},
-{id:"q3",t:"¿Dónde vives?",type:"one",o:["Vitoria-Gasteiz","Resto de Álava","Otro sitio"]},
-{id:"q4",t:"¿Qué webs o apps usas para comprar?",h:"Puedes marcar varias.",type:"many",max:9,o:["Wallapop","Vinted","Milanuncios","eBay","Facebook Marketplace","Otras"]},
-{id:"q5",t:"¿Cada cuánto compras de segunda mano?",type:"one",o:["Cada semana","Una o dos veces al mes","Menos de una vez al mes"]},
-{id:"q6",t:"¿Qué compras más?",h:"Marca hasta 3.",type:"many",max:3,o:["Ropa y zapatos","Muebles","Móviles y tecnología","Deporte","Cosas para la casa","Libros y juegos"]},
-{id:"q7",t:"¿En cuántas apps o webs buscas lo mismo?",type:"one",o:["En 1","En 2","En 3","En 4 o más"]},
-{id:"q8",t:"¿Qué es lo que más te molesta al buscar?",type:"one",o:["Pierdo mucho tiempo","Salen anuncios repetidos","Los artículos están muy lejos","Ya está vendido cuando contacto","Me da miedo que me estafen"]},
-{id:"q9",t:"¿Te gustaría una web que busque en todas las apps a la vez?",type:"scale",l:["Nada","Muchísimo"]},
-{id:"q10",t:"¿Qué te gustaría que tuviera?",h:"Marca hasta 3.",type:"many",max:3,o:["Buscar en todas las webs a la vez","Elegir la distancia","Mapa con los artículos","Avisos cuando se sube algo que busco","Comparar precios","Ver solo las mejores ofertas"]},
-{id:"q11",t:"¿Cuánto pagarías al mes por recibir avisos de nuevos artículos?",type:"one",o:["Nada","Hasta 1 €","Entre 1 € y 3 €","Entre 3 € y 5 €","Más de 5 €"]},
-{id:"q12",t:"¿Quieres añadir algo?",h:"Es opcional.",type:"text"}
+{id:"q1",sec:"Perfil de la persona encuestada",t:"¿Qué edad tienes?",type:"one",o:["Menos de 18 años","Entre 18 y 24 años","Entre 25 y 30 años","Entre 31 y 35 años","Más de 35 años"]},
+{id:"q2",t:"¿Dónde vives actualmente?",type:"one",o:["Vitoria-Gasteiz","Resto de Álava"],otro:true},
+{id:"q3",sec:"Filtro de experiencia",t:"¿Has comprado algún artículo de segunda mano por internet en el último año?",type:"one",o:["Sí","No"]},
+{id:"q4",sec:"Hábitos y plataformas de compra",t:"¿Qué páginas web o aplicaciones utilizas para buscar y comprar?",h:"Puedes marcar varias.",type:"many",max:9,o:["Wallapop","Vinted","Milanuncios","eBay","Facebook Marketplace"],otro:true},
+{id:"q5",t:"¿Con qué frecuencia sueles comprar artículos de segunda mano?",type:"one",o:["Todas o casi todas las semanas","1 o 2 veces al mes","Menos de una vez al mes"]},
+{id:"q6",t:"¿Qué tipo de productos compras con mayor frecuencia?",h:"Marca hasta 3.",type:"many",max:3,o:["Ropa y calzado","Muebles y decoración","Móviles y tecnología","Material deportivo","Artículos para el hogar","Libros, videojuegos y ocio"],otro:true},
+{id:"q7",t:"Cuando buscas un artículo concreto, ¿en cuántas aplicaciones o webs diferentes sueles mirar?",type:"one",o:["Solo en 1","En 2","En 3","En 4 o más"]},
+{id:"q8",t:"¿Qué es lo que más te molesta o dificulta tu búsqueda?",type:"one",o:["Pierdo demasiado tiempo revisando varias plataformas","Encuentro anuncios repetidos","Los artículos interesantes están demasiado lejos","El producto ya está vendido cuando contacto con el vendedor","Desconfío por miedo a posibles estafas"],otro:true},
+{id:"q9",sec:"Validación de un buscador unificado",t:"¿Cuánto te interesaría utilizar una web gratuita que busque un artículo en todas las aplicaciones de segunda mano a la vez?",type:"scale",l:["Nada","Muchísimo"]},
+{id:"q10",t:"¿Qué funciones adicionales te gustaría que incluyera esta plataforma?",h:"Marca hasta 3.",type:"many",max:3,o:["Filtrar por distancia exacta desde mi ubicación","Ver los artículos situados en un mapa interactivo","Recibir alertas instantáneas cuando se publique algo que busco","Comparar precios de un mismo producto entre distintas plataformas","Destacar automáticamente las mejores ofertas o bajadas de precio"],otro:true},
+{id:"q11",t:"¿Cuánto estarías dispuesto/a a pagar al mes por un servicio premium de alertas instantáneas cuando se publiquen nuevos artículos de tu interés?",type:"one",o:["Nada, solo la usaría si es totalmente gratuita","Hasta 1 € al mes","Entre 1,01 € y 3 € al mes","Entre 3,01 € y 5 € al mes","Más de 5 € al mes"]},
+{id:"q12",sec:"Sugerencias finales",t:"¿Tienes alguna idea, función que eches en falta o comentario sobre esta propuesta?",h:"Es opcional.",type:"text"}
 ];
+const FILT=["q4","q5","q6","q7","q8","q9","q10","q11"],BASE=["q1","q2","q3"];
 const f=document.getElementById("f"),pb=document.getElementById("pb"),send=document.getElementById("send"),end=document.getElementById("end");
 const CLAVE="14020c51-6f29-4014-b05f-3a5c5baee039";
 const A={};
-document.getElementById("nombre").oninput=()=>document.getElementById("nm").classList.remove("err");
 Q.forEach((q,i)=>{
  const d=document.createElement("section");d.className="q";d.id=q.id;
+ if(q.sec){const s=document.createElement("h3");s.className="sec";s.textContent=q.sec;d.append(s)}
  const h=document.createElement("h2");h.textContent=(i+1)+". "+q.t;d.append(h);
  if(q.h){const p=document.createElement("p");p.className="hint";p.textContent=q.h;d.append(p)}
  if(q.type==="text"){const t=document.createElement("textarea");t.oninput=()=>{A[q.id]=t.value.trim()};d.append(t)}
@@ -82,14 +105,18 @@ Q.forEach((q,i)=>{
   const e=document.createElement("div");e.className="ends";e.innerHTML="<span></span><span></span>";
   e.children[0].textContent="1 = "+q.l[0];e.children[1].textContent="5 = "+q.l[1];
   d.append(s,e)}
- else q.o.forEach(o=>{
-  const l=document.createElement("label");l.className="o";
-  const r=document.createElement("input");r.type=q.type==="many"?"checkbox":"radio";r.name=q.id;r.value=o;
-  const sp=document.createElement("span");sp.textContent=o;l.append(r,sp);d.append(l)});
+ else{
+  const add=o=>{const l=document.createElement("label");l.className="o";
+   const r=document.createElement("input");r.type=q.type==="many"?"checkbox":"radio";r.name=q.id;r.value=o;
+   const sp=document.createElement("span");sp.textContent=o;l.append(r,sp);d.append(l)};
+  q.o.forEach(add);
+  if(q.otro){add("Otro...");
+   const t=document.createElement("input");t.type="text";t.id="o_"+q.id;t.className="otro";t.placeholder="Escribe aquí tu respuesta";t.maxLength=100;t.hidden=true;t.oninput=()=>d.classList.remove("err");d.append(t)}}
  f.append(d)});
 const req=Q.filter(q=>q.type!=="text");
-const no=()=>A.q1==="No";
-function upd(){const need=no()?[Q[0]]:req;const n=need.filter(q=>A[q.id]&&A[q.id].length).length;pb.style.width=(n/need.length*100)+"%"}
+const no=()=>A.q3==="No";
+const needed=()=>no()?req.filter(q=>BASE.includes(q.id)):req;
+function upd(){const need=needed();const n=need.filter(q=>A[q.id]&&A[q.id].length).length;pb.style.width=(n/need.length*100)+"%"}
 f.addEventListener("change",e=>{
  const r=e.target,q=Q.find(x=>x.id===r.name);if(!q)return;
  if(q.type==="many"){
@@ -97,42 +124,44 @@ f.addEventListener("change",e=>{
   if(c.length>q.max){r.checked=false;return}
   A[q.id]=c.map(x=>x.value)}
  else A[q.id]=r.value;
+ const ot=document.getElementById("o_"+q.id);
+ if(ot){const on=[].concat(A[q.id]).includes("Otro...");ot.hidden=!on;if(on&&r.value==="Otro...")ot.focus()}
  document.getElementById(q.id).classList.remove("err");
- if(q.id==="q1")Q.slice(1).forEach(x=>document.getElementById(x.id).hidden=no());
+ if(q.id==="q3")FILT.forEach(id=>document.getElementById(id).hidden=no());
  upd()});
-const go=document.getElementById("go"),nmS=document.getElementById("nm"),nmI=document.getElementById("nombre");
-function empezar(){
- const okN=nmI.value.trim(),okC=document.getElementById("acepto").checked,er=document.getElementById("nmerr");
- if(!okN||!okC){nmS.classList.add("err");er.textContent=!okN?"Escribe tu nombre para continuar.":"Tienes que aceptar las condiciones para continuar.";er.hidden=false;(!okN?nmI:document.getElementById("acepto")).focus();return}
- nmS.hidden=true;go.hidden=true;document.querySelector(".bar").hidden=false;f.hidden=false;send.hidden=false;window.scrollTo({top:0})}
-go.onclick=empezar;
-nmI.addEventListener("keydown",e=>{if(e.key==="Enter")empezar()});
+const go=document.getElementById("go"),intro=document.getElementById("intro");
+function mensaje(titulo,texto){intro.hidden=true;f.hidden=true;send.hidden=true;document.querySelector(".bar").hidden=true;end.hidden=false;
+ const h=document.createElement("h2"),p=document.createElement("p");h.textContent=titulo;p.textContent=texto;end.replaceChildren(h,p);window.scrollTo({top:0});return end}
+go.onclick=()=>{
+ const c=document.querySelector('input[name="cons"]:checked');
+ const er=document.getElementById("conserr");
+ if(!c){er.hidden=false;document.getElementById("cons").classList.add("err");return}
+ if(c.value==="No"){mensaje("Gracias","No pasa nada. No se ha enviado ninguna respuesta.");return}
+ intro.hidden=true;document.querySelector(".bar").hidden=false;f.hidden=false;send.hidden=false;window.scrollTo({top:0})};
+document.querySelectorAll('input[name="cons"]').forEach(r=>r.onchange=()=>{document.getElementById("conserr").hidden=true;document.getElementById("cons").classList.remove("err")});
+const val=q=>[].concat(A[q.id]).map(v=>v==="Otro..."?"Otro: "+document.getElementById("o_"+q.id).value.trim():v).join(", ");
 let sent=false;
 send.onclick=async()=>{
  if(sent)return;
- const nm=document.getElementById("nombre").value.trim();
- document.getElementById("nm").classList.toggle("err",!nm);
- if(!nm){document.getElementById("nm").scrollIntoView({behavior:"smooth",block:"center"});return}
- const need=no()?[Q[0]]:req;
- const miss=need.filter(q=>!(A[q.id]&&A[q.id].length));
+ const need=needed();
+ const otroVacio=q=>q.otro&&[].concat(A[q.id]).includes("Otro...")&&!document.getElementById("o_"+q.id).value.trim();
+ const miss=need.filter(q=>!(A[q.id]&&A[q.id].length)||otroVacio(q));
  need.forEach(q=>document.getElementById(q.id).classList.toggle("err",miss.includes(q)));
  if(miss.length){document.getElementById(miss[0].id).scrollIntoView({behavior:"smooth",block:"center"});return}
  sent=true;send.disabled=true;send.textContent="Enviando…";
+ const incl=Q.filter(q=>!no()||BASE.includes(q.id)||q.id==="q12");
  let ok=false;
  try{
-  const body={access_key:CLAVE,subject:"Respuesta encuesta Threadbare",nombre:nm};
-  Q.forEach((q,i)=>{if(A[q.id]!==undefined&&A[q.id].length)body[(i+1)+". "+q.t]=[].concat(A[q.id]).join(", ")});
+  const body={access_key:CLAVE,subject:"Respuesta encuesta Threadbare",consentimiento:"Sí, acepta participar en el estudio"};
+  incl.forEach(q=>{if(A[q.id]!==undefined&&A[q.id].length)body[(Q.indexOf(q)+1)+". "+q.t]=val(q)});
   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
   const j=await r.json();ok=j.success===true;
  }catch(e){ok=false}
- f.hidden=true;send.hidden=true;document.querySelector(".bar").hidden=true;end.hidden=false;
- const h=document.createElement("h2"),p=document.createElement("p");
- if(ok){h.textContent="¡Gracias!";p.textContent=no()?"Esta encuesta es solo para gente que compra de segunda mano online, pero gracias por entrar.":"Tus respuestas se han enviado."}
- else{h.textContent="No se han podido guardar";p.textContent="Copia tus respuestas y mándalas a quien te pasó la encuesta.";
-  const b=document.createElement("button");b.textContent="Copiar mis respuestas";
-  b.onclick=()=>{navigator.clipboard.writeText("Nombre: "+nm+"\n"+Q.map((q,i)=>(i+1)+". "+q.t+" → "+([].concat(A[q.id]||"-").join(", "))).join("\n")).then(()=>b.textContent="¡Copiado!").catch(()=>{})};
-  end.append(h,p,b);return}
- end.append(h,p)};
+ if(ok){mensaje("¡Gracias!","Tus respuestas se han enviado.");return}
+ const e2=mensaje("No se han podido enviar","Copia tus respuestas y mándalas a jaheleziflorian@gmail.com.");
+ const b=document.createElement("button");b.textContent="Copiar mis respuestas";
+ b.onclick=()=>{navigator.clipboard.writeText(incl.map(q=>(Q.indexOf(q)+1)+". "+q.t+" → "+(A[q.id]&&A[q.id].length?val(q):"-")).join("\n")).then(()=>b.textContent="¡Copiado!").catch(()=>{})};
+ e2.append(b)};
 </script>
 </body>
 </html>
